@@ -17,7 +17,8 @@
     "start": "vite",
     "dev": "vite",
     "build": "vite build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:integration": "node --test api/test/mongo.integration.cjs"
   },
   "proxy": "http://localhost:4000",
   "devDependencies": {

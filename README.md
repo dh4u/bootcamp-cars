@@ -47,3 +47,8 @@ Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 
 ***
 ###### This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+
+## MongoDB integration tests
+
+Run `MONGO_TEST_URI=mongodb://127.0.0.1:27017 npm run test:integration` against a disposable MongoDB instance.
+The tests create and drop a uniquely named test database. They skip when `MONGO_TEST_URI` is unset.
