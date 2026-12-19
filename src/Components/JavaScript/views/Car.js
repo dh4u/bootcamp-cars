@@ -1,7 +1,7 @@
 import React from 'react';
 import { Button, Col, Form, Row } from 'react-bootstrap';
 
-const fetch = require('isomorphic-fetch')
+// Use the browser's built-in fetch.
 
 class Car extends React.Component{
     constructor(props){

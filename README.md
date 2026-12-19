@@ -32,18 +32,27 @@ Update when hosted somewhere -->
 [Clone / Download](https://github.com/dh4u/bootcamp-cars.git) the project to your computer.
 
 ### Start the code
-Open command prompt / terminal for the project folder and then you can run:
 
-#### `npm install`
+Use Node 22 and install both sets of dependencies.
 
-This will install the node dependencies.
+```bash
+npm ci
+npm --prefix api ci
+```
 
-#### `npm start`
+Configure MongoDB in `api/DB.js` or set `MONGO_URI` to your database connection string, then run
 
-Runs the app in the development mode.<br>
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-<br>
-<br>
+```bash
+npm start
+```
+
+This starts the API on port 4000 and Vite on [http://localhost:3000](http://localhost:3000).
+Use `npm run dev:web` or `npm run dev:api` to start either service separately.
 
 ***
 ###### This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+
+## MongoDB integration tests
+
+Run `MONGO_TEST_URI=mongodb://127.0.0.1:27017 npm run test:integration` against a disposable MongoDB instance.
+The tests create and drop a uniquely named test database. They skip when `MONGO_TEST_URI` is unset.

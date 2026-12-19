@@ -2,7 +2,7 @@
 import React from 'react';
 import Dropdown from 'react-bootstrap/Dropdown'
 
-const fetch = require('isomorphic-fetch')
+// Use the browser's built-in fetch.
 
 class Filter extends React.Component{
     constructor(props){
