@@ -13,7 +13,7 @@ const express = require('express')
     ,path = require('path')
     ,logger = require('morgan')
 
-mongoose.connect(config.DB)
+mongoose.connect(process.env.MONGO_URI || config.DB)
         .then(
             () => {console.log('Database is connected')},
             err => { console.log(`Can't connect to the database:\n${err}`) }

@@ -1,8 +1,14 @@
 const express = require('express')
 const router = express.Router()
 const Car = require('../models/car.model')
+const mongoose = require('mongoose')
 
-const handle = fn => (req, res, next) => Promise.resolve(fn(req, res)).catch(next)
+const handle = fn => (req, res, next) => Promise.resolve(fn(req, res)).catch(err => {
+    if (err instanceof mongoose.Error.ValidationError || err instanceof mongoose.Error.CastError) {
+        return res.status(400).json({ error: err.message })
+    }
+    return next(err)
+})
 router.get(['/api', '/api/cars'], handle(async (req, res) => res.json(await Car.find({}))))
 router.get('/api/car/:id', handle(async (req, res) => {
     if (req.params.id === '0') return res.json({ year: new Date().getFullYear(), VIN: '', color: '', _id: '0', make: '', model: '' })
