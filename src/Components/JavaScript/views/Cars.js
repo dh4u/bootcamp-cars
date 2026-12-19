@@ -3,7 +3,7 @@ import Button from 'react-bootstrap/Button';
 import Table from 'react-bootstrap/Table'
 import Filter from './Filter.js'
 
-const fetch = require('isomorphic-fetch')
+// Use the browser's built-in fetch.
 
 class Cars extends React.Component{
     constructor(props){

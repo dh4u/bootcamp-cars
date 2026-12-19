@@ -1,63 +1,21 @@
-/* In this file, you will create all the code needed to perform CRUD operations using Mongoose. */
-const Car = require('../models/car.model.js');
-const mongoose = require('mongoose');
+const Car = require('../models/car.model.js')
+const { randomUUID } = require('crypto')
 
-// set up some variables / functions that I will use later
-const d = new Date;
-const currentYear = d.getFullYear();
-//https://github.com/kelektiv/node-uuid
-function uuidv4() {
-    const uuidv1 = require('uuid/v1');
-    return uuidv1();
+exports.create = async function(req, res, next) {
+    try {
+        await new Car({ make: 'Land Rover', model: 'Range Rover', year: new Date().getFullYear(), VIN: randomUUID() }).save()
+        res.send('The car has been added to the inventory')
+    } catch (err) { next(err) }
 }
-
-exports.create = function(req, res) {
-    // Create and Save a new car
-    let carModel = new Car({
-        make: 'Land Rover',
-        model: 'Range Rover',
-        year: currentYear,
-        VIN: uuidv4()
-    });
-    carModel.save(function(err, data) {
-        if (err) {
-            console.log(err);
-            res.status(500).send({ message: "Some error occurred while creating the inventory record." });
-        } else {
-            console.log(data);
-            res.send('The car has been added to the inventory');
-        }
-    });
-};
-
-exports.findAll = function(req, res) {
-    Car.find(function(err, cars) {
-        if (err) {
-            console.log(err);
-            res.status(500).send({ message: "Some error occurred while retrieving cars." });
-        } else {
-            res.send(cars);
-        }
-    });
+exports.findAll = async function(req, res, next) {
+    try { res.send(await Car.find({})) } catch (err) { next(err) }
 }
-
-exports.updateByVIN = function(req, res) {
-    let query = { VIN: 'A123' };
-    Car.findOneAndUpdate(query, { VIN: 'Hyperion', updateDate: Date.now }, { new: true }, function(err, doc) {
-        if (err) {
-            console.log("Something wrong when updating data!");
-            res.send("ERROR: Not Updated. " + err);
-        }
-        res.send("Updated");
-    });
+exports.updateByVIN = async function(req, res, next) {
+    try {
+        await Car.findOneAndUpdate({ VIN: 'A123' }, { VIN: 'Hyperion', updateDate: Date.now() }, { new: true })
+        res.send('Updated')
+    } catch (err) { next(err) }
 }
-
-exports.deleteCarsByVIN = function(req, res) {
-    Car.findOneAndRemove({ VIN: 'A123' }, function(err) {
-        if (err) {
-            console.log("ERROR: Cars NOT removed. " + err);
-            res.send("ERROR: Cars NOT removed. " + err);
-        }
-        res.send("Cars removed");
-    });
+exports.deleteCarsByVIN = async function(req, res, next) {
+    try { await Car.findOneAndDelete({ VIN: 'A123' }); res.send('Cars removed') } catch (err) { next(err) }
 }

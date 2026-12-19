@@ -4,7 +4,7 @@ import Table from 'react-bootstrap/Table'
 import Form from 'react-bootstrap/Form';
 import Filter from './Filter.js'
 
-const fetch = require('isomorphic-fetch')
+// Use the browser's built-in fetch.
 
 class BulkUpdate extends React.Component{
     constructor(props){

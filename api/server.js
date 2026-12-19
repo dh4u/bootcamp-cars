@@ -13,8 +13,7 @@ const express = require('express')
     ,path = require('path')
     ,logger = require('morgan')
 
-mongoose.Promise = global.Promise
-mongoose.connect(config.DB, { useNewUrlParser: true })
+mongoose.connect(config.DB)
         .then(
             () => {console.log('Database is connected')},
             err => { console.log(`Can't connect to the database:\n${err}`) }

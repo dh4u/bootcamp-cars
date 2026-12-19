@@ -53,9 +53,8 @@ let CarSchema = mongoose.Schema({
 });
 
 // make sure the updatedAt field is updated when the save function is called
-CarSchema.pre('save', function(next) {
+CarSchema.pre('save', function() {
     this.updatedAt = Date.now();
-    next();
 });
 
 /*Models are special constructors that are compiled based on the schemas you have defined. According to Mongoose’s official documentation: 
